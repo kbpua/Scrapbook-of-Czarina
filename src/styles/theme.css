@@ -1,0 +1,5 @@
+﻿*{box-sizing:border-box}html,body,#root{margin:0;padding:0;border:0;min-height:100%;max-width:100%}body{font-family:'DM Sans',sans-serif}button,a{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:4px solid var(--ink);outline-offset:5px}:root{--script:'Caveat',cursive;--label:'Courier Prime',monospace}
+[data-theme="ocean"]{--sky:#b5e3e8;--sea:#71bacb;--accent:#185a72;--ink:#193f53;--paper:#fffdf6;--pink:#f6c5cf;--mist:#def1f2}
+[data-theme="autumn"]{--sky:#eacda6;--sea:#c6a071;--accent:#88472c;--ink:#482d23;--paper:#fff4df;--pink:#e8b2a0;--mist:#f2dfc1}
+[data-theme="blush"]{--sky:#f0cccc;--sea:#dbaab2;--accent:#8e4863;--ink:#512c40;--paper:#fff6ee;--pink:#e4b7ce;--mist:#f4dfe2}
+[data-theme="sage"]{--sky:#c5d5b7;--sea:#9db99b;--accent:#4b7056;--ink:#304a3d;--paper:#fbf9e9;--pink:#e2c6ba;--mist:#e1eada}
