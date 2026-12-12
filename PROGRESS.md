@@ -4,5 +4,5 @@
 - [x] Phase 2 — ocean collage
 - [x] Phase 3 — cover and motion
 - [x] Phase 4 — memory routes
-- [ ] Phase 5 — finale and personalization tools
+- [x] Phase 5 — finale and personalization tools
 - [ ] Phase 6 — documentation and production validation
