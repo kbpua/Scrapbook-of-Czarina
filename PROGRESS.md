@@ -5,4 +5,13 @@
 - [x] Phase 3 — cover and motion
 - [x] Phase 4 — memory routes
 - [x] Phase 5 — finale and personalization tools
-- [ ] Phase 6 — documentation and production validation
+- [x] Phase 6 — documentation and production validation
+
+## Verification
+
+- Every phase passed the production build, including ESLint and strict TypeScript.
+- Mobile Lighthouse performance scored 97/100 on the local production cover using the bundled content.
+- Browser checks covered 375px geometry, full image loading, cover opening, direct memory routes, keyboard navigation, Escape, and the finale. Desktop preview was inspected at 1280px.
+- The development editor exported all six positions. The production edit URL showed the normal cover.
+- A 2200px JPEG fixture optimized to 1600 × 727 with its original filename and format.
+- Music, unlock date, and the development layout editor were implemented. Personal audio and a launch date are unset until supplied. Public deployment is left to the owner.

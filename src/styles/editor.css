@@ -1,0 +1,15 @@
+.editor {
+  display: grid;
+  gap: 8px;
+  background: var(--paper);
+  padding: 15px;
+  margin: auto;
+  max-width: 600px;
+}
+.editor input,
+.editor select {
+  min-height: 44px;
+}
+.editor textarea {
+  height: 150px;
+}
