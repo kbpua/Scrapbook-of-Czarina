@@ -1074,7 +1074,7 @@ footer {
 .detailPrint {
   touch-action: pan-y pinch-zoom;
 }
-@media (max-width: 699px) {
+@media (width < 700px) {
   .detail::backdrop {
     backdrop-filter: none;
     background: #153547d9;
@@ -1093,9 +1093,6 @@ footer {
   .wave path,
   .coast > g[fill='var(--paper)'] {
     animation: none;
-  }
-  .intro h1 {
-    font-size: clamp(42px, 11vw, 62px);
   }
 }
 
@@ -1134,5 +1131,347 @@ footer {
   }
   .souvenirs .star {
     right: 7%;
+  }
+}
+
+@media (width < 700px) {
+  .desk {
+    padding-inline: max(8px, env(safe-area-inset-left))
+      max(8px, env(safe-area-inset-right));
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .desk:has(> .cover),
+  .cover {
+    padding-bottom: 0;
+  }
+
+  .cover .mast {
+    display: none;
+  }
+
+  .coverArt {
+    height: calc(100dvh - env(safe-area-inset-top));
+    min-height: 0;
+    border-width: 4px;
+    box-shadow: none;
+  }
+
+  .coverCopy {
+    top: clamp(72px, 19%, 155px);
+    left: 8%;
+    max-width: 88%;
+  }
+
+  .cover h1 {
+    font-size: clamp(58px, 16vw, 105px);
+    line-height: 0.95;
+    margin: 16px 0 18px;
+  }
+
+  .cover h1 span {
+    font-size: 0.98em;
+    line-height: inherit;
+  }
+
+  .coverTicket {
+    right: 7%;
+    bottom: max(19%, calc(80px + env(safe-area-inset-bottom)));
+    padding: 12px 18px;
+  }
+
+  .coverTicket b {
+    font-size: 39px;
+  }
+
+  .coverArt .shell {
+    left: 5%;
+    bottom: max(11.5%, calc(70px + env(safe-area-inset-bottom)));
+    width: clamp(104px, 29vw, 135px);
+  }
+
+  .coverArt .disco {
+    top: 3%;
+    left: 17%;
+    width: clamp(74px, 20vw, 100px);
+  }
+
+  .coverArt .heart {
+    display: none;
+  }
+
+  .open {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    min-height: 52px;
+    padding-inline: 24px;
+    font-size: 18px;
+  }
+
+  .mast {
+    padding: 8px 4px;
+  }
+
+  .intro {
+    padding: 16px 14px 52px;
+  }
+
+  .intro h1 {
+    max-width: 100%;
+    margin: 28px 0 16px;
+    font-size: clamp(56px, 15.6vw, 100px);
+    overflow-wrap: break-word;
+  }
+
+  .message,
+  .finale .letter {
+    padding: 18px;
+  }
+
+  .message p,
+  .letter p,
+  .detail,
+  .detail nav,
+  .editor :is(select, textarea) {
+    font-size: 16px;
+  }
+
+  .label,
+  .postmark,
+  .coverTicket span,
+  .message small,
+  .stub {
+    font-size: 12px;
+  }
+
+  .wishToggle,
+  .finale .envelope {
+    min-height: 44px;
+  }
+
+  .intro .shell {
+    right: 10px;
+    bottom: 0;
+    width: 102px;
+    z-index: 1;
+  }
+
+  .intro .disco {
+    top: 4px;
+    right: 4%;
+    width: 78px;
+    opacity: 0.65;
+  }
+
+  .pearls {
+    left: 5%;
+    bottom: 0;
+    width: min(74%, 330px);
+    max-height: 49px;
+    transform: rotate(3deg);
+  }
+
+  .gulls {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: translate(-42px, -32px) scale(1.4);
+  }
+
+  .coverArt .gulls {
+    transform: translate(3px, -46px) scale(1.4);
+  }
+
+  .album {
+    padding: 0 6px 12px;
+  }
+
+  .album header {
+    margin: 0 10px 12px;
+    padding: 2px 110px 6px 4px;
+    text-align: left;
+  }
+
+  .album h2 {
+    font-size: clamp(42px, 11vw, 66px);
+  }
+
+  .albumWheel {
+    right: 2px;
+    bottom: 0;
+    width: clamp(91px, 23vw, 136px);
+  }
+
+  .grid {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    padding: 8px 3% 10px;
+  }
+
+  .slot,
+  .slot:nth-child(even),
+  .slot:nth-child(4n + 3) {
+    left: auto;
+    width: 76vw;
+    max-width: 92%;
+    margin: 0;
+    padding: 0;
+  }
+
+  .slot:nth-child(even) {
+    align-self: flex-end;
+  }
+
+  .slot + .slot {
+    margin-top: -5px;
+  }
+
+  .desk:not(:has(.editor)) .slot .print {
+    /* The inline shared-layout transform uses the desktop photo placement. */
+    transform: rotate(-2deg) !important;
+  }
+
+  .desk:not(:has(.editor)) .slot:nth-child(even) .print {
+    transform: rotate(2deg) !important;
+  }
+
+  .print {
+    padding: 14px 7px 4px;
+  }
+
+  .print img {
+    height: auto;
+    aspect-ratio: auto 3 / 4;
+    object-fit: contain;
+    clip-path: none;
+  }
+
+  .print figcaption {
+    padding: 7px 10px 6px;
+    font-size: clamp(20px, 5.5vw, 27px);
+  }
+
+  .slot:nth-child(odd) .stub,
+  .slot:nth-child(even) .stub {
+    top: -7px;
+    right: auto;
+    left: 9px;
+    line-height: 18px;
+    transform: rotate(-4deg);
+  }
+
+  .slot:nth-child(even) .stub {
+    right: 9px;
+    left: auto;
+    transform: rotate(4deg);
+  }
+
+  .souvenirs {
+    margin-top: 0;
+    padding: 4px 14px 14px;
+  }
+
+  .souvenirPile {
+    flex-direction: column;
+    width: min(100%, 350px);
+  }
+
+  .slip {
+    align-self: flex-start;
+    width: 176px;
+    margin-left: 12px;
+  }
+
+  .band {
+    align-self: flex-end;
+    width: 244px;
+    max-width: 100%;
+    margin: -14px 4px -5px 0;
+  }
+
+  .song {
+    align-self: flex-start;
+    width: 230px;
+    max-width: 100%;
+    margin-left: 15px;
+  }
+
+  .souvenirs .star {
+    top: 19%;
+    right: 13%;
+    bottom: auto;
+  }
+
+  .finale {
+    margin: 20px auto 0;
+  }
+
+  footer {
+    padding-top: 16px;
+  }
+
+  .detail {
+    padding: env(safe-area-inset-top) env(safe-area-inset-right)
+      env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  .detailInner {
+    width: 100%;
+    height: 100%;
+    border-width: 0;
+    padding: 6px 8px 8px;
+  }
+
+  .detailBody {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    padding: 0 2px 8px;
+  }
+
+  .detailPrint {
+    padding: 4px;
+  }
+
+  .detailPrint img,
+  .detailPrint .fallback {
+    height: min(56dvh, 36rem);
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+
+  .detailNote .letter {
+    overflow: visible;
+    max-height: none;
+  }
+
+  .detail .action {
+    min-width: 44px;
+  }
+}
+
+@media (width < 700px) and (height < 520px) {
+  .coverCopy {
+    top: 9%;
+  }
+
+  .cover h1 {
+    font-size: clamp(36px, 8vw, 52px);
+    margin-block: 9px;
+  }
+
+  .coverArt .disco {
+    left: auto;
+    right: 27%;
+  }
+
+  .coverTicket {
+    padding: 7px 12px;
+  }
+
+  .coverTicket b {
+    font-size: 30px;
+  }
+
+  .coverArt .shell {
+    width: 80px;
   }
 }
