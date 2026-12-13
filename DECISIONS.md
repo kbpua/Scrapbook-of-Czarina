@@ -11,3 +11,6 @@
 - Use bounded, overlapping photo clusters with staggered heights and outward-facing tickets. The wheel has its own album-heading space. Omit or clear either masthead field to hide it.
 
 - Keep navigation outside the scrollable detail body. Long notes have their own keyboard-focusable scroll region; unusually short viewports can scroll the photo and ticket together.
+
+- Limit memory swipes to the photograph, reserve the outer 32 CSS pixels for browser gestures, and leave vertical note scrolling native. Mobile uses fewer skyline, sparkle, and mirror tiles and omits backdrop blur.
+- Tested a temporary build with a 25-character name, 400-word letters, a 250×900 portrait, a missing photo and blank ticket metadata. At 375×667, 1366×768 and 1920×1080 the note began on screen, long content scrolled, and every modal control fit. Restored the original config bytes after building the fixture.

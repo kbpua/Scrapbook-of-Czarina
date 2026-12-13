@@ -1031,3 +1031,42 @@ footer {
     max-height: 44dvh;
   }
 }
+
+.desk {
+  padding-left: max(clamp(12px, 3vw, 50px), env(safe-area-inset-left));
+  padding-right: max(clamp(12px, 3vw, 50px), env(safe-area-inset-right));
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+.detail {
+  padding: max(8px, env(safe-area-inset-top))
+    max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom))
+    max(8px, env(safe-area-inset-left));
+}
+.detailPrint {
+  touch-action: pan-y pinch-zoom;
+}
+@media (max-width: 699px) {
+  .detail::backdrop {
+    backdrop-filter: none;
+    background: #153547d9;
+  }
+  .sticker,
+  .souvenirPile svg {
+    filter: none;
+  }
+  .spread:after,
+  .coverArt:after {
+    display: none;
+  }
+  .gulls,
+  .disco,
+  .open,
+  .wave path,
+  .coast > g[fill='var(--paper)'] {
+    animation: none;
+  }
+  .intro h1 {
+    font-size: clamp(42px, 11vw, 62px);
+  }
+}

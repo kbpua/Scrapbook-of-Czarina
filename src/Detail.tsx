@@ -73,25 +73,32 @@ export default function Detail({ index }: { index: number }) {
         }
       }}
     >
-      <div
-        className="detailInner"
-        onTouchStart={(e) => {
-          start.current = [e.touches[0].clientX, e.touches[0].clientY];
-        }}
-        onTouchEnd={(e) => {
-          if (!start.current) return;
-          const dx = e.changedTouches[0].clientX - start.current[0],
-            dy = e.changedTouches[0].clientY - start.current[1];
-          start.current = null;
-          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5)
-            move(dx < 0 ? 1 : -1);
-        }}
-      >
+      <div className="detailInner">
         <button className="close action" onClick={close} autoFocus>
           Close ×
         </button>
         <div className="detailBody">
           <motion.figure
+            onTouchStart={(e) => {
+              const touch = e.touches[0];
+              start.current =
+                e.touches.length === 1 &&
+                touch.clientX > 32 &&
+                touch.clientX < window.innerWidth - 32
+                  ? [touch.clientX, touch.clientY]
+                  : null;
+            }}
+            onTouchEnd={(e) => {
+              if (!start.current) return;
+              const dx = e.changedTouches[0].clientX - start.current[0],
+                dy = e.changedTouches[0].clientY - start.current[1];
+              start.current = null;
+              if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5)
+                move(dx < 0 ? 1 : -1);
+            }}
+            onTouchCancel={() => {
+              start.current = null;
+            }}
             className="detailPrint"
             layoutId={'photo-' + memory.id}
           >

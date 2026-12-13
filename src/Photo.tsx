@@ -1,14 +1,31 @@
 import { useState } from 'react';
 import type { Memory } from './content/content';
-export function Photo({ memory }: { memory: Memory }) {
+export function Photo({
+  memory,
+  gallery = false,
+}: {
+  memory: Memory;
+  gallery?: boolean;
+}) {
   const [bad, setBad] = useState('');
   return bad === memory.photo ? (
     <div className="fallback" role="img" aria-label={memory.caption}>
-      ?
+      ♡
     </div>
   ) : (
     <img
       src={'/photos/' + encodeURIComponent(memory.photo)}
+      loading={gallery ? 'lazy' : 'eager'}
+      decoding="async"
+      ref={(img) => {
+        if (img && gallery) {
+          const bounds = img.getBoundingClientRect();
+          img.loading =
+            bounds.top < window.innerHeight && bounds.bottom > 0
+              ? 'eager'
+              : 'lazy';
+        }
+      }}
       alt={memory.caption}
       onError={() => setBad(memory.photo)}
     />

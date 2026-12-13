@@ -85,7 +85,7 @@ export function Album() {
                       state={{ album: true }}
                       aria-label={'Open ' + memory.caption}
                     >
-                      <Photo memory={memory} />
+                      <Photo memory={memory} gallery />
                     </Link>
                     <figcaption>{memory.caption}</figcaption>
                     <small className="stub">

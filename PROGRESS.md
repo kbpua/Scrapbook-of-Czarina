@@ -19,3 +19,5 @@
 - [x] Polish A ? scattered photo clusters, fluid headline, configurable masthead, and SVG keepsakes.
 
 - [x] Polish B — fluid memory dialog with persistent controls, portrait cropping, conditional ticket metadata, and adjacent-photo preload.
+
+- [x] Polish C — responsive image loading, lighter phone artwork, safe areas, photo-only swipe, and three-size fixture validation.

@@ -1,5 +1,14 @@
-﻿import { useId } from 'react';
+import { useId, useSyncExternalStore } from 'react';
+const compact = window.matchMedia('(max-width:699px)');
+function subscribe(callback: () => void) {
+  compact.addEventListener('change', callback);
+  return () => compact.removeEventListener('change', callback);
+}
+function useCompact() {
+  return useSyncExternalStore(subscribe, () => compact.matches);
+}
 export function Coast({ wheel = true }: { wheel?: boolean }) {
+  const small = useCompact();
   const id = useId().replace(/:/g, '');
   return (
     <svg
@@ -27,7 +36,7 @@ export function Coast({ wheel = true }: { wheel?: boolean }) {
         ))}
       </g>
       <g fill="var(--accent)" opacity=".55">
-        {Array.from({ length: 33 }, (_, i) => {
+        {Array.from({ length: small ? 17 : 33 }, (_, i) => {
           const h = 15 + ((i * 31) % 65);
           return <path key={i} d={`M${i * 17} 325v-${h}l6 -4 7 4v${h}z`} />;
         })}
@@ -56,7 +65,7 @@ export function Coast({ wheel = true }: { wheel?: boolean }) {
         </g>
       ))}
       <g fill="var(--paper)">
-        {Array.from({ length: 24 }, (_, i) => (
+        {Array.from({ length: small ? 8 : 24 }, (_, i) => (
           <path
             key={i}
             d="m0-5 1.6 3.6L6 0 1.6 1.4 0 5-1.6 1.4-6 0l4.4-1.4z"
@@ -87,6 +96,7 @@ export function Sticker({
 }: {
   kind: 'shell' | 'star' | 'disco' | 'heart';
 }) {
+  const small = useCompact();
   const id = useId().replace(/:/g, '');
   return (
     <svg className={'sticker ' + kind} aria-hidden="true" viewBox="0 0 100 100">
@@ -132,13 +142,13 @@ export function Sticker({
           </defs>
           <circle cx="50" cy="50" r="47" fill="white" />
           <g clipPath={`url(#${id})`}>
-            {Array.from({ length: 100 }, (_, i) => (
+            {Array.from({ length: small ? 25 : 100 }, (_, i) => (
               <rect
                 key={i}
-                x={(i % 10) * 10}
-                y={Math.floor(i / 10) * 10}
-                width="10"
-                height="10"
+                x={(i % (small ? 5 : 10)) * (small ? 20 : 10)}
+                y={Math.floor(i / (small ? 5 : 10)) * (small ? 20 : 10)}
+                width={small ? 20 : 10}
+                height={small ? 20 : 10}
                 rx="1.5"
                 stroke="white"
                 strokeWidth=".8"
