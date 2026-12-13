@@ -21,3 +21,5 @@
 - [x] Polish B — fluid memory dialog with persistent controls, portrait cropping, conditional ticket metadata, and adjacent-photo preload.
 
 - [x] Polish C — responsive image loading, lighter phone artwork, safe areas, photo-only swipe, and three-size fixture validation.
+
+- [x] Polish D — verified config-driven static metadata, robots directive, 375px cover flip, reduced-motion fade, Back navigation, and a fresh-tab detail link. Local mobile Lighthouse cover scores: performance 98, accessibility 100, best practices 100. JavaScript 303.29 kB (99.84 kB gzip); CSS 16.86 kB (5.26 kB gzip). Real-device Safari gesture testing remains manual.

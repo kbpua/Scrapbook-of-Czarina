@@ -14,3 +14,5 @@
 
 - Limit memory swipes to the photograph, reserve the outer 32 CSS pixels for browser gestures, and leave vertical note scrolling native. Mobile uses fewer skyline, sparkle, and mirror tiles and omits backdrop blur.
 - Tested a temporary build with a 25-character name, 400-word letters, a 250×900 portrait, a missing photo and blank ticket metadata. At 375×667, 1366×768 and 1920×1080 the note began on screen, long content scrolled, and every modal control fit. Restored the original config bytes after building the fixture.
+
+- Inset ticket labels after desktop visual inspection showed adjacent corner tabs crossing. Keep sharing metadata static in the built HTML for link previews and preserve the early charset declaration.

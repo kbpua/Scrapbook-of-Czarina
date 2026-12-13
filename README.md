@@ -1,4 +1,4 @@
-﻿# Seaside Scrapbook
+# Seaside Scrapbook
 
 A single-page birthday gift with a postcard cover, a collection of tour tickets and a final sealed letter. Each memory has a shareable address such as `/#/memory/first-date`.
 
@@ -21,9 +21,11 @@ Open the local address printed by Vite. Select **Open scrapbook**, then select a
 4. Set `theme` to `ocean`, `blush`, `sage`, or `autumn`. All four use the ocean collage artwork. Edit `sectionTitle` and `musicCardTitle` to personalize the album heading and souvenir music card.
 5. Edit `finaleLetter`, or omit it to hide the envelope. To enable optional audio, place a file in `public/audio/` and set `music` to its filename. The Play music button appears after opening. Set `unlockDate` to an ISO timestamp with a timezone, such as `2027-03-14T00:00:00+08:00`, to show a countdown. The countdown and noindex tag are presentation features. Anyone with the deployed assets can access the content.
 
+Clear either `masthead` or `edition` to hide that label. Set the page title, description, and sharing image in `meta`.
+
 ## Adjust placements
 
-The default layout reserves a region for the message. Each frame gets its own responsive grid cell and repeatable tilt. In development, visit `/#/?edit=1`, drag the prints, pick a memory and adjust its rotation. Select **Copy positions** at the bottom. Paste the matching object into that memory’s `position` field. The x/y percentages are relative to the frame’s cell placement, with 50 centered. The editor bounds adjustments to preserve readable captions on phones. The editor is excluded from the production bundle.
+The default layout reserves a region for the message. Frames share staggered rows with bounded overlap and repeatable tilt. In development, visit `/#/?edit=1`, drag the prints, pick a memory and adjust its rotation. Select **Copy positions** at the bottom. Paste the matching object into that memory’s `position` field. The x/y percentages are relative to the frame’s cell placement, with 50 centered. The editor bounds adjustments to preserve readable captions on phones. The editor is excluded from the production bundle.
 
 ## Optimize and preview
 

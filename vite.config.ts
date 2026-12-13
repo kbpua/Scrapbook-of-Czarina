@@ -2,9 +2,10 @@ import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { content } from './src/content/content';
 const hosting = loadEnv('production', '.', 'VERCEL_');
-const title = 'A little something for ' + content.herName;
+const { title, description, image, imageAlt, openGraphType, twitterCard } =
+  content.meta;
 const domain = hosting.VERCEL_PROJECT_PRODUCTION_URL ?? hosting.VERCEL_URL;
-const preview = (domain ? 'https://' + domain : '') + '/preview.jpg';
+const preview = domain ? new URL(image, 'https://' + domain).href : image;
 export default defineConfig({
   plugins: [
     react(),
@@ -19,12 +20,36 @@ export default defineConfig({
               '</title>',
           ),
           tags: [
+            {
+              tag: 'meta',
+              attrs: { name: 'description', content: description },
+            },
+            {
+              tag: 'meta',
+              attrs: { property: 'og:description', content: description },
+            },
+            {
+              tag: 'meta',
+              attrs: { property: 'og:image:alt', content: imageAlt },
+            },
+            { tag: 'meta', attrs: { name: 'twitter:title', content: title } },
+            {
+              tag: 'meta',
+              attrs: { name: 'twitter:description', content: description },
+            },
+            {
+              tag: 'meta',
+              attrs: { name: 'twitter:image:alt', content: imageAlt },
+            },
             { tag: 'meta', attrs: { property: 'og:title', content: title } },
-            { tag: 'meta', attrs: { property: 'og:type', content: 'website' } },
+            {
+              tag: 'meta',
+              attrs: { property: 'og:type', content: openGraphType },
+            },
             { tag: 'meta', attrs: { property: 'og:image', content: preview } },
             {
               tag: 'meta',
-              attrs: { name: 'twitter:card', content: 'summary_large_image' },
+              attrs: { name: 'twitter:card', content: twitterCard },
             },
             { tag: 'meta', attrs: { name: 'twitter:image', content: preview } },
             {
@@ -39,7 +64,7 @@ export default defineConfig({
                 }[content.theme],
               },
             },
-          ],
+          ].map((tag) => ({ ...tag, injectTo: 'head' as const })),
         };
       },
     },

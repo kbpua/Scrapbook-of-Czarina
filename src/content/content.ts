@@ -1,4 +1,4 @@
-﻿export interface Memory {
+export interface Memory {
   ticketLabel?: string;
   place?: string;
   id: string;
@@ -10,6 +10,14 @@
   position?: { x: number; y: number; rotate: number; scale?: number };
 }
 export interface SiteContent {
+  meta: {
+    title: string;
+    description: string;
+    image: string;
+    imageAlt: string;
+    openGraphType: 'website';
+    twitterCard: 'summary_large_image' | 'summary';
+  };
   masthead?: string;
   edition?: string;
   layout: 'collage';
@@ -28,6 +36,15 @@ export interface SiteContent {
 }
 const herName = '[Her name]';
 export const content: SiteContent = {
+  meta: {
+    title: `A little something for ${herName}`,
+    description:
+      'A seaside birthday scrapbook filled with photos, keepsakes and love letters.',
+    image: '/preview.jpg',
+    imageAlt: 'An illustrated seaside scrapbook with a birthday pass',
+    openGraphType: 'website',
+    twitterCard: 'summary_large_image',
+  },
   masthead: 'Keepsake Club',
   edition: 'Birthday Edition',
   herName,
