@@ -34,10 +34,10 @@ export interface SiteContent {
   music?: string;
   unlockDate?: string;
 }
-const herName = '[Her name]';
+const herName = 'Czarina';
 export const content: SiteContent = {
   meta: {
-    title: `A little something for ${herName}`,
+    title: `To my mmost beloved ${herName}`,
     description:
       'A seaside birthday scrapbook filled with photos, keepsakes and love letters.',
     image: '/preview.jpg',
@@ -61,7 +61,7 @@ export const content: SiteContent = {
   memories: [
     {
       id: 'first-date',
-      photo: 'memory-1.svg',
+      photo: 'First-date.jpg',
       caption: 'First date',
       date: '[Add date]',
       place: '[Add place]',
@@ -69,7 +69,7 @@ export const content: SiteContent = {
     },
     {
       id: 'coffee-for-two',
-      photo: 'memory-2.svg',
+      photo: 'Coffee-shop.jpg',
       caption: 'Coffee for two',
       date: '[Add date]',
       place: '[Add place]',
@@ -77,7 +77,7 @@ export const content: SiteContent = {
     },
     {
       id: 'a-little-adventure',
-      photo: 'memory-3.svg',
+      photo: 'Toy-Story.jpg',
       caption: 'A little adventure',
       date: '[Add date]',
       place: '[Add place]',
@@ -85,7 +85,7 @@ export const content: SiteContent = {
     },
     {
       id: 'by-the-sea',
-      photo: 'memory-4.svg',
+      photo: 'Meeting-the-fam.jpg',
       caption: 'By the sea',
       date: '[Add date]',
       place: '[Add place]',
@@ -93,7 +93,7 @@ export const content: SiteContent = {
     },
     {
       id: 'golden-hour',
-      photo: 'memory-5.svg',
+      photo: 'Officially-yours.jpg',
       caption: 'Golden hour',
       date: '[Add date]',
       place: '[Add place]',
@@ -101,7 +101,7 @@ export const content: SiteContent = {
     },
     {
       id: 'our-favorite-place',
-      photo: 'memory-6.svg',
+      photo: 'Coating.jpg',
       caption: 'Our favorite place',
       date: '[Add date]',
       place: '[Add place]',
