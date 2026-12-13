@@ -1,4 +1,6 @@
-﻿import Detail from './Detail';
+import { Pearls, Souvenirs } from './Souvenirs';
+import Masthead from './Masthead';
+import Detail from './Detail';
 import { Link, useMatch } from 'react-router-dom';
 import { lazy, Suspense, useState } from 'react';
 import { Finale, Gate, Music } from './Extras';
@@ -11,7 +13,7 @@ import {
 import Cover from './Cover';
 import styles from './App.module.css';
 import { content } from './content/content';
-import { Coast, Sticker } from './Artwork';
+import { Coast, Sticker, Wheel } from './Artwork';
 import { Photo, placement } from './Photo';
 import './styles/collage.css';
 const Editor = import.meta.env.DEV
@@ -21,13 +23,10 @@ export function Album() {
   const reduced = useReducedMotion();
   return (
     <>
-      <header className="mast">
-        <b>♡ &nbsp; Keepsake Club</b>
-        <span>BIRTHDAY EDITION</span>
-      </header>
+      <Masthead />
       <section className="spread">
         <div className="scene">
-          <Coast />
+          <Coast wheel={false} />
         </div>
         <div className="intro">
           <span className="label">A BIRTHDAY SOUVENIR</span>
@@ -37,12 +36,19 @@ export function Album() {
             <p>{content.mainMessage}</p>
             <small>WITH LOVE, {content.myName}</small>
           </article>
-          <div className="strand" aria-hidden="true" />
+          <Pearls />
           <Sticker kind="shell" />
           <Sticker kind="disco" />
         </div>
         <section className="album">
           <header>
+            <svg
+              className="albumWheel"
+              aria-hidden="true"
+              viewBox="-95 -95 190 205"
+            >
+              <Wheel />
+            </svg>
             <span className="label">THE MEMORY TOUR</span>
             <h2>{content.sectionTitle ?? 'Our Eras'}</h2>
           </header>
@@ -92,17 +98,7 @@ export function Album() {
           </div>
         </section>
         <div className="souvenirs">
-          <div className="receipt">
-            <small>KEEPSAKE RECEIPT</small>
-            <b>{String(content.memories.length).padStart(2, '0')} memories</b>
-            <i />
-          </div>
-          <div className="wrist">♡ &nbsp; ALL ACCESS &nbsp; ★</div>
-          <div className="player">
-            <small>♫ &nbsp; NOW PLAYING</small>
-            <strong>{content.musicCardTitle}</strong>
-            <i />
-          </div>
+          <Souvenirs />
           <Sticker kind="star" />
         </div>
       </section>

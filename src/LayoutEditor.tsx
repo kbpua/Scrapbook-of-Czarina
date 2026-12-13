@@ -91,8 +91,8 @@ export default function LayoutEditor() {
           Rotation{' '}
           <input
             type="range"
-            min="-12"
-            max="12"
+            min="-8"
+            max="8"
             value={positions[selected].rotate}
             onChange={(e) =>
               setPositions({

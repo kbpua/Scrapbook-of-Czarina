@@ -1,4 +1,5 @@
-﻿import { motion, useReducedMotion } from 'framer-motion';
+import Masthead from './Masthead';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Coast, Sticker } from './Artwork';
 import { content } from './content/content';
 export default function Cover({ open }: { open: () => void }) {
@@ -9,10 +10,7 @@ export default function Cover({ open }: { open: () => void }) {
       exit={reduced ? { opacity: 0 } : { rotateY: -87, opacity: 0 }}
       transition={{ duration: reduced ? 0.18 : 0.65 }}
     >
-      <header className="mast">
-        <b>♡ &nbsp; Keepsake Club</b>
-        <span>BIRTHDAY EDITION</span>
-      </header>
+      <Masthead />
       <div className="coverArt">
         <Coast />
         <div className="postmark">

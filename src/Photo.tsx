@@ -23,11 +23,11 @@ export function placement(memory: Memory, index: number) {
     Math.min(max, Math.max(min, v));
   const rotate = clamp(
     memory.position?.rotate ?? (3 + (seed % 6)) * (index % 2 ? 1 : -1),
-    -12,
-    12,
+    -8,
+    8,
   );
   const scale = clamp(
-    memory.position?.scale ?? 0.95 + (seed % 6) / 100,
+    memory.position?.scale ?? 0.89 + (seed % 16) / 100,
     0.85,
     1.04,
   );

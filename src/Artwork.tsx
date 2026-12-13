@@ -1,5 +1,5 @@
 ﻿import { useId } from 'react';
-export function Coast() {
+export function Coast({ wheel = true }: { wheel?: boolean }) {
   const id = useId().replace(/:/g, '');
   return (
     <svg
@@ -33,22 +33,11 @@ export function Coast() {
         })}
         <path d="m64 330 5-22 12-4 4-35 7-13-12-33 4-3 15 30 13-5 5 9-8 10 10 40 11 6 8 20z" />
       </g>
-      <g
-        stroke="var(--accent)"
-        fill="none"
-        opacity=".82"
-        transform="translate(800 259)"
-      >
-        <circle r="83" strokeWidth="4" />
-        <circle r="78" />
-        {Array.from({ length: 18 }, (_, i) => (
-          <g key={i} transform={`rotate(${20 * i})`}>
-            <path d="M0 0v-81" />
-            <circle cy="-84" r="5" fill="var(--pink)" />
-          </g>
-        ))}
-        <path d="m-42 100 42-100 42 100M-48 100h96" strokeWidth="5" />
-      </g>
+      {wheel && (
+        <g transform="translate(800 259)">
+          <Wheel />
+        </g>
+      )}
       {[0, 1, 2, 3].map((i) => (
         <g key={i} className="wave" transform={`translate(0 ${i * 42})`}>
           <path
@@ -165,5 +154,21 @@ export function Sticker({
         </>
       )}
     </svg>
+  );
+}
+
+export function Wheel() {
+  return (
+    <g stroke="var(--accent)" fill="none" opacity=".82">
+      <circle r="83" strokeWidth="4" />
+      <circle r="78" />
+      {Array.from({ length: 18 }, (_, i) => (
+        <g key={i} transform={`rotate(${20 * i})`}>
+          <path d="M0 0v-81" />
+          <circle cy="-84" r="5" fill="var(--pink)" />
+        </g>
+      ))}
+      <path d="m-42 100 42-100 42 100M-48 100h96" strokeWidth="5" />
+    </g>
   );
 }

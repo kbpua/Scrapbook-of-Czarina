@@ -10,6 +10,8 @@
   position?: { x: number; y: number; rotate: number; scale?: number };
 }
 export interface SiteContent {
+  masthead?: string;
+  edition?: string;
   layout: 'collage';
   sectionTitle?: string;
   musicCardTitle?: string;
@@ -26,6 +28,8 @@ export interface SiteContent {
 }
 const herName = '[Her name]';
 export const content: SiteContent = {
+  masthead: 'Keepsake Club',
+  edition: 'Birthday Edition',
   herName,
   myName: '[My name]',
   coverLabel: `For ${herName}`,

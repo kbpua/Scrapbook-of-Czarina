@@ -15,3 +15,5 @@
 - The development editor exported all six positions. The production edit URL showed the normal cover.
 - A 2200px JPEG fixture optimized to 1600 × 727 with its original filename and format.
 - Music, unlock date, and the development layout editor were implemented. Personal audio and a launch date are unset until supplied. Public deployment is left to the owner.
+
+- [x] Polish A ? scattered photo clusters, fluid headline, configurable masthead, and SVG keepsakes.

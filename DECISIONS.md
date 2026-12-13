@@ -7,3 +7,5 @@
 - The music button requires a deliberate play gesture. The souvenir music card is decorative and its title comes from the config.
 - Use a project-local, generated postcard image for social previews. The static HTML takes the recipient name from the typed config during the build.
 - Use Vite’s runner config loader so local build and preview commands work within the workspace sandbox.
+
+- Use bounded, overlapping photo clusters with staggered heights and outward-facing tickets. The wheel has its own album-heading space. Omit or clear either masthead field to hide it.
