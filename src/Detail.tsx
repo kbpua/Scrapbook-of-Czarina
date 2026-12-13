@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { content } from './content/content';
@@ -10,6 +10,24 @@ export default function Detail({ index }: { index: number }) {
     location = useLocation(),
     reduced = useReducedMotion();
   const memory = content.memories[index];
+  useEffect(() => {
+    const neighbors = new Set(
+      [-1, 1].map(
+        (offset) =>
+          content.memories[
+            (index + offset + content.memories.length) % content.memories.length
+          ].photo,
+      ),
+    );
+    neighbors.delete(memory.photo);
+    for (const file of neighbors) {
+      if (file) {
+        const image = new Image();
+        image.decoding = 'async';
+        image.src = '/photos/' + encodeURIComponent(file);
+      }
+    }
+  }, [index, memory.photo]);
   function close() {
     if (location.state?.album) navigate(-1);
     else navigate('/', { replace: true });
@@ -72,27 +90,37 @@ export default function Detail({ index }: { index: number }) {
         <button className="close action" onClick={close} autoFocus>
           Close ×
         </button>
-        <motion.figure className="detailPrint" layoutId={'photo-' + memory.id}>
-          <Photo key={memory.id} memory={memory} />
-          <figcaption id="detail-caption">{memory.caption}</figcaption>
-        </motion.figure>
-        <motion.section
-          key={memory.id}
-          initial={reduced ? false : { opacity: 0, rotate: 2, x: 14 }}
-          animate={{ opacity: 1, rotate: 0, x: 0 }}
-          className="detailNote"
-        >
-          <div className="bigTicket">
-            <small>
-              MEMORY TOUR • {memory.ticketLabel ?? 'Night ' + (index + 1)}
-            </small>
-            <strong>{memory.place}</strong>
-            <span>{memory.date}</span>
-          </div>
-          <div className="letter">
-            <p>{memory.message}</p>
-          </div>
-        </motion.section>
+        <div className="detailBody">
+          <motion.figure
+            className="detailPrint"
+            layoutId={'photo-' + memory.id}
+          >
+            <Photo key={memory.id} memory={memory} />
+            <figcaption id="detail-caption">{memory.caption}</figcaption>
+          </motion.figure>
+          <motion.section
+            key={memory.id}
+            initial={reduced ? false : { opacity: 0, rotate: 2, x: 14 }}
+            animate={{ opacity: 1, rotate: 0, x: 0 }}
+            className="detailNote"
+          >
+            <div className="bigTicket">
+              <small>
+                MEMORY TOUR • {memory.ticketLabel ?? 'Night ' + (index + 1)}
+              </small>
+              {memory.place?.trim() && <strong>{memory.place}</strong>}
+              {memory.date?.trim() && <span>{memory.date}</span>}
+            </div>
+            <div
+              className="letter"
+              tabIndex={0}
+              role="region"
+              aria-label="Memory message"
+            >
+              <p>{memory.message}</p>
+            </div>
+          </motion.section>
+        </div>
         <nav aria-label="Memory navigation">
           <button
             className="action"

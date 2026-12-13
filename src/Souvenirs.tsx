@@ -61,7 +61,7 @@ export function Souvenirs() {
           strokeWidth="4"
         />
         <text x="19" y="22">
-          ★  ALL ACCESS  ★
+          ★ ALL ACCESS ★
         </text>
       </svg>
       <svg

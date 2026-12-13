@@ -1,4 +1,4 @@
-﻿# Progress
+# Progress
 
 - [x] Phase 1 — foundation approved, viewport edge styles reset.
 - [x] Phase 2 — ocean collage
@@ -17,3 +17,5 @@
 - Music, unlock date, and the development layout editor were implemented. Personal audio and a launch date are unset until supplied. Public deployment is left to the owner.
 
 - [x] Polish A ? scattered photo clusters, fluid headline, configurable masthead, and SVG keepsakes.
+
+- [x] Polish B — fluid memory dialog with persistent controls, portrait cropping, conditional ticket metadata, and adjacent-photo preload.

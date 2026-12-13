@@ -964,3 +964,70 @@ footer {
     padding-bottom: 42px;
   }
 }
+
+.detail {
+  height: 100dvh;
+  padding: clamp(6px, 2vmin, 24px);
+  overflow: hidden;
+}
+.detailInner {
+  width: min(100%, clamp(34rem, 78vw, 60rem));
+  max-height: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: clamp(6px, 1.6vmin, 18px);
+  gap: clamp(4px, 1.4vmin, 14px);
+  align-items: stretch;
+}
+.detail .close {
+  position: static;
+  justify-self: end;
+}
+.detailBody {
+  display: grid;
+  gap: clamp(8px, 2vmin, 20px);
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 4px;
+}
+.detailPrint img,
+.detailPrint .fallback {
+  width: 100%;
+  aspect-ratio: 4/3;
+  height: clamp(4rem, 26dvh, 17rem);
+  max-height: none;
+  object-fit: cover;
+}
+.detailPrint figcaption {
+  font-size: clamp(21px, 3vmin, 33px);
+  overflow-wrap: anywhere;
+}
+.detailNote {
+  min-width: 0;
+}
+.detailNote .letter {
+  overflow: auto;
+  overscroll-behavior: contain;
+  max-height: clamp(5rem, 22dvh, 16rem);
+}
+.detail nav {
+  grid-column: auto;
+}
+.bigTicket {
+  overflow-wrap: anywhere;
+}
+@media (min-width: 700px) {
+  .detailBody {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .detailPrint img,
+  .detailPrint .fallback {
+    height: auto;
+    max-height: 52dvh;
+  }
+  .detailNote .letter {
+    max-height: 44dvh;
+  }
+}
