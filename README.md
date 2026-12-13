@@ -1,6 +1,6 @@
-# Seaside Scrapbook
+# Czarina's Birthday Scrapbook
 
-A single-page birthday gift with a postcard cover, a collection of tour tickets and a final sealed letter. Each memory has a shareable address such as `/#/memory/first-date`.
+A single-page birthday gift with a postcard cover, a collection of tour tickets and a sealed song reveal. Each memory has a shareable address such as `/#/memory/first-date`.
 
 ## Run locally
 
@@ -16,10 +16,10 @@ Open the local address printed by Vite. Select **Open scrapbook**, then select a
 ## Personalize
 
 1. Place your photos in `public/photos/`. Use a browser-supported format such as JPEG, PNG, AVIF, or WebP. Filenames are case-sensitive on deployment.
-2. Open `src/content/content.ts`. Replace the bracketed names and messages. Use `\n\n` for paragraph breaks. The default headline and cover label follow `herName`.
+2. Open `src/content/content.ts`. Replace the bracketed names and messages. Use `\n\n` for paragraph breaks. The headline follows `herName`, and `coverLabel` sets the cover dedication.
 3. Edit the `memories` array. Keep each `id` unique and URL-friendly. Set `photo` to the filename alone, `caption` to descriptive image text, and `message` to the story. Optional `date`, `place`, and `ticketLabel` appear on the tour ticket. Removing or adding an entry updates the album automatically. A missing image shows a heart print.
 4. Set `theme` to `ocean`, `blush`, `sage`, or `autumn`. All four use the ocean collage artwork. Edit `sectionTitle` and `musicCardTitle` to personalize the album heading and souvenir music card.
-5. Edit `finaleLetter`, or omit it to hide the envelope. To enable optional audio, place a file in `public/audio/` and set `music` to its filename. The Play music button appears after opening. Set `unlockDate` to an ISO timestamp with a timezone, such as `2027-03-14T00:00:00+08:00`, to show a countdown. The countdown and noindex tag are presentation features. Anyone with the deployed assets can access the content.
+5. Set `finaleVideoUrl` to the YouTube link for the **Our song** envelope, or omit it to hide the envelope. To enable optional audio, place a file in `public/audio/` and set `music` to its filename. The Play music button appears after opening. Set `unlockDate` to an ISO timestamp with a timezone, such as `2027-03-14T00:00:00+08:00`, to show a countdown. The countdown and noindex tag are presentation features. Anyone with the deployed assets can access the content.
 
 Clear either `masthead` or `edition` to hide that label. Set the page title, description, and sharing image in `meta`.
 
@@ -37,7 +37,7 @@ npm run build
 npm run preview
 ```
 
-The build runs ESLint, strict TypeScript checks, and Vite. Vite writes the site to `dist/`. Open the preview URL and check the cover, tickets, and letter with your final photos.
+The build runs ESLint, strict TypeScript checks, and Vite. Vite writes the site to `dist/`. Open the preview URL and check the cover, tickets, and song reveal with your final photos.
 
 ## Deploy with Vercel CLI
 

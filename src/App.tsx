@@ -3,7 +3,7 @@ import Masthead from './Masthead';
 import Detail from './Detail';
 import { Link, useMatch } from 'react-router-dom';
 import { lazy, Suspense, useState } from 'react';
-import { Finale, Gate, Music } from './Extras';
+import { BirthdayWish, Finale, Gate, Music } from './Extras';
 import {
   motion,
   AnimatePresence,
@@ -31,11 +31,7 @@ export function Album() {
         <div className="intro">
           <span className="label">A BIRTHDAY SOUVENIR</span>
           <h1>{content.headline}</h1>
-          <article className="message">
-            <span className="script">Dearest {content.herName},</span>
-            <p>{content.mainMessage}</p>
-            <small>WITH LOVE, {content.myName}</small>
-          </article>
+          <BirthdayWish />
           <Pearls />
           <Sticker kind="shell" />
           <Sticker kind="disco" />

@@ -22,9 +22,7 @@ export default function Cover({ open }: { open: () => void }) {
         <div className="coverCopy">
           <span className="label">THE BIRTHDAY TOUR</span>
           <h1>
-            Seaside
-            <br />
-            Scrapbook
+            <span>{content.herName}'s Birthday</span> Scrapbook
           </h1>
           <p>{content.coverLabel}</p>
         </div>
